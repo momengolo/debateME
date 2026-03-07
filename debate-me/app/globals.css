@@ -116,12 +116,14 @@ body {
   gap: 0.5rem;
   height: 48px;
   padding: 0 1.75rem;
-  background: linear-gradient(135deg, #3D2C00 0%, #6B4E00 30%, #A67C00 52%, #6B4E00 72%, #3D2C00 100%);
-  color: #1a1000;
+  background:
+    linear-gradient(135deg, #3D2C00 0%, #6B4E00 30%, #A67C00 52%, #6B4E00 72%, #3D2C00 100%) padding-box,
+    linear-gradient(135deg, #6B4E00 0%, #D3AF37 35%, #FFF0A0 52%, #D3AF37 65%, #6B4E00 100%) border-box;
+  color: #D3AF37;
   font-family: var(--font-body);
   font-size: 1rem;
   font-weight: 700;
-  border: none;
+  border: 1.5px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
@@ -159,21 +161,20 @@ body {
   gap: 0.5rem;
   height: 36px;
   padding: 0 0.875rem;
-  background-color: transparent;
+  background: #13131c padding-box, linear-gradient(135deg, #252535, #A67C00, #252535) border-box;
   color: #7878a0;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 500;
-  border: 1px solid #252535;
+  border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   text-decoration: none;
-  transition: color 150ms ease-out, border-color 150ms ease-out, background-color 150ms ease-out;
+  transition: color 150ms ease-out, filter 150ms ease-out, background 150ms ease-out;
 }
 .btn-ghost:hover {
   color: #eeeef5;
-  border-color: #383855;
-  background-color: #1a1a26;
+  background: #1a1a26 padding-box, linear-gradient(135deg, #6B4E00, #D3AF37, #6B4E00) border-box;
 }
 
 .btn-danger-ghost {
@@ -183,21 +184,20 @@ body {
   gap: 0.5rem;
   height: 36px;
   padding: 0 0.875rem;
-  background-color: transparent;
+  background: #13131c padding-box, linear-gradient(135deg, #3d0c0c, #ef4444, #3d0c0c) border-box;
   color: #ef4444;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  border: 1px solid #280808;
+  border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
-  transition: background-color 150ms ease-out, border-color 150ms ease-out;
+  transition: background 150ms ease-out;
   letter-spacing: 0.03em;
   text-transform: uppercase;
 }
 .btn-danger-ghost:hover {
-  background-color: #280808;
-  border-color: #3d0c0c;
+  background: #280808 padding-box, linear-gradient(135deg, #3d0c0c, #ef4444, #3d0c0c) border-box;
 }
 
 /* ── Difficulty badges ───────────────────────────── */
@@ -243,12 +243,12 @@ body {
   justify-content: center;
   height: 40px;
   padding: 0 1rem;
-  background-color: #13131c;
+  background: #13131c padding-box, linear-gradient(135deg, #252535, #383855, #252535) border-box;
   color: #7878a0;
   font-family: var(--font-body);
   font-size: 0.8rem;
   font-weight: 600;
-  border: 1px solid #252535;
+  border: 1px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   transition: all 150ms ease-out;
@@ -256,20 +256,19 @@ body {
   text-transform: uppercase;
 }
 .toggle-btn:hover {
-  border-color: #383855;
   color: #D3AF37;
+  background: #13131c padding-box, linear-gradient(135deg, #6B4E00, #D3AF37, #6B4E00) border-box;
 }
 .toggle-btn.active {
-  background-color: #1a1400;
-  color: #A67C00;
-  border-color: #A67C00;
+  background: #1a1400 padding-box, linear-gradient(135deg, #6B4E00 0%, #D3AF37 35%, #FFF0A0 52%, #D3AF37 65%, #6B4E00 100%) border-box;
+  color: #D3AF37;
 }
 
 /* ── Chat bubbles ────────────────────────────────── */
 .bubble-user {
-  background: linear-gradient(135deg, #3D2C00 0%, #6B4E00 35%, #A67C00 55%, #6B4E00 75%, #3D2C00 100%);
-  color: #1a1000;
-  border-radius: 10px 10px 3px 10px;
+  background: #0A84FF;
+  color: #ffffff;
+  border-radius: 18px 18px 4px 18px;
   padding: 0.625rem 1rem;
   max-width: 75%;
   align-self: flex-end;
@@ -279,10 +278,9 @@ body {
 }
 
 .bubble-ai {
-  background-color: #1a1a26;
-  color: #eeeef5;
-  border: 1px solid #252535;
-  border-radius: 10px 10px 10px 3px;
+  background-color: #2C2C2E;
+  color: #ffffff;
+  border-radius: 4px 18px 18px 18px;
   padding: 0.75rem 1rem;
   max-width: 80%;
   align-self: flex-start;
@@ -293,9 +291,8 @@ body {
 
 /* ── Typing indicator ────────────────────────────── */
 .typing-indicator {
-  background-color: #1a1a26;
-  border: 1px solid #252535;
-  border-radius: 10px 10px 10px 3px;
+  background-color: #2C2C2E;
+  border-radius: 4px 18px 18px 18px;
   padding: 0.875rem 1rem;
   align-self: flex-start;
   display: flex;
@@ -354,9 +351,11 @@ body {
   width: 40px;
   height: 40px;
   min-width: 40px;
-  background: linear-gradient(135deg, #3D2C00 0%, #6B4E00 30%, #A67C00 52%, #6B4E00 72%, #3D2C00 100%);
-  color: #1a1000;
-  border: none;
+  background:
+    linear-gradient(135deg, #3D2C00 0%, #6B4E00 30%, #A67C00 52%, #6B4E00 72%, #3D2C00 100%) padding-box,
+    linear-gradient(135deg, #6B4E00 0%, #D3AF37 35%, #FFF0A0 52%, #D3AF37 65%, #6B4E00 100%) border-box;
+  color: #D3AF37;
+  border: 1.5px solid transparent;
   border-radius: 6px;
   cursor: pointer;
   display: flex;
@@ -414,7 +413,7 @@ body {
 }
 .input-field:focus {
   outline: none;
-  border-color: #A67C00;
+  border-color: #383855;
 }
 
 /* ── Animations ──────────────────────────────────── */
