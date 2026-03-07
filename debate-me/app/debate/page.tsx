@@ -2,8 +2,8 @@
 
 import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
-import { sendDebateMessage, evaluateDebate } from "@/lib/api";
-import type { DebateReport } from "@/lib/api";
+import { sendDebateMessage, evaluateDebate } from "@/lib/actions";
+import type { DebateReport } from "@/lib/actions";
 import { saveDebateSession } from "@/lib/history";
 import { GeometricBackground } from "@/components/ui/elegant-shapes";
 
