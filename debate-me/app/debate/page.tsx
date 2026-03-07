@@ -17,6 +17,7 @@ interface Message {
   id: string;
   role: "user" | "assistant";
   content: string;
+  hidden?: boolean;
 }
 
 interface DebateContext {
@@ -278,12 +279,35 @@ function SetupForm({ onStart }: { onStart: (ctx: DebateContext) => void }) {
         }}
       >
         {step > 1 ? (
-          <button onClick={goBack} className="btn-ghost" aria-label="Previous step">
+          <button
+            onClick={goBack}
+            aria-label="Previous step"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: "0.375rem",
+              background: "none", border: "none", cursor: "pointer",
+              color: "#3E3E58", fontSize: "0.8rem", fontFamily: "var(--font-body)",
+              padding: "0.25rem", borderRadius: "4px", transition: "color 150ms",
+            }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#7878A0")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#3E3E58")}
+          >
             <IconArrowLeft />
             Back
           </button>
         ) : (
-          <Link href="/" className="btn-ghost" aria-label="Back to home">
+          <Link
+            href="/"
+            aria-label="Back to home"
+            style={{
+              display: "inline-flex", alignItems: "center", gap: "0.375rem",
+              background: "none", border: "none", cursor: "pointer",
+              color: "#3E3E58", fontSize: "0.8rem", fontFamily: "var(--font-body)",
+              padding: "0.25rem", borderRadius: "4px", transition: "color 150ms",
+              textDecoration: "none",
+            }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#7878A0")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#3E3E58")}
+          >
             <IconArrowLeft />
             Home
           </Link>
@@ -669,11 +693,11 @@ function TopBar({
       style={{
         backgroundColor: "#0D0D14",
         borderBottom: "1px solid #252535",
-        height: "56px",
-        padding: "0 1.5rem",
+        height: "60px",
+        padding: "0 1.75rem",
         display: "flex",
         alignItems: "center",
-        gap: "0.75rem",
+        gap: "0.875rem",
         flexShrink: 0,
       }}
     >
@@ -682,7 +706,7 @@ function TopBar({
         className="font-display"
         style={{
           fontWeight: 800,
-          fontSize: "1.1rem",
+          fontSize: "1.4rem",
           lineHeight: 1,
           letterSpacing: "-0.02em",
           padding: "0 0.25rem",
@@ -721,18 +745,8 @@ function TopBar({
 
         <button
           onClick={onNewDebate}
-          className="btn-ghost"
-          style={{ color: "#AC7E17", borderColor: "#2E2200" }}
-          onMouseEnter={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "#A67C00";
-            (e.currentTarget as HTMLElement).style.borderColor = "#A67C00";
-            (e.currentTarget as HTMLElement).style.backgroundColor = "#1A1400";
-          }}
-          onMouseLeave={(e) => {
-            (e.currentTarget as HTMLElement).style.color = "#AC7E17";
-            (e.currentTarget as HTMLElement).style.borderColor = "#2E2200";
-            (e.currentTarget as HTMLElement).style.backgroundColor = "transparent";
-          }}
+          className="btn-primary"
+          style={{ height: "34px", padding: "0 0.875rem", fontSize: "0.8rem" }}
           aria-label="Start a new debate"
         >
           New Debate
@@ -916,7 +930,7 @@ function BeginDebatePrompt({ onBegin }: { onBegin: () => void }) {
           className="font-body"
           style={{ fontSize: "0.875rem", color: "#D3AF37", lineHeight: 1.55 }}
         >
-          Your position is clear. Ready to defend it?
+          Good. The AI has what it needs. Ready to begin?
         </p>
         <button className="btn-primary" onClick={onBegin} style={{ height: "40px" }}>
           Begin Debate
@@ -1237,6 +1251,9 @@ function ReportCard({
         <div className="fade-in flex flex-col items-center gap-3">
           <button className="btn-primary btn-primary-xl" onClick={onNewDebate}>
             New Debate
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
           </button>
           <Link
             href="/"
@@ -1301,7 +1318,7 @@ export default function DebatePage() {
       ctx.stance === "for" ? "FOR" : "AGAINST"
     } this proposition. Difficulty: ${ctx.difficulty}.`;
 
-    const seedMsg: Message = { id: makeId(), role: "user", content: seedContent };
+    const seedMsg: Message = { id: makeId(), role: "user", content: seedContent, hidden: true };
     setMessages([seedMsg]);
 
     try {
@@ -1545,6 +1562,42 @@ export default function DebatePage() {
         />
       )}
 
+      {/* Clarifying questions context strip */}
+      {phase === "questions" && (
+        <div
+          style={{
+            borderBottom: "1px solid #1A1A26",
+            padding: "0.625rem 1.5rem",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "1rem",
+            flexShrink: 0,
+          }}
+        >
+          <div style={{ display: "flex", alignItems: "center", gap: "0.625rem" }}>
+            <span
+              className="font-body"
+              style={{
+                fontSize: "0.7rem",
+                fontWeight: 600,
+                color: "#A67C00",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+              }}
+            >
+              Before we begin
+            </span>
+            <span
+              className="font-body"
+              style={{ fontSize: "0.8rem", color: "#3E3E58" }}
+            >
+              Answer a few questions so the AI knows your position — or skip to start immediately.
+            </span>
+          </div>
+        </div>
+      )}
+
       {/* Messages */}
       <div
         style={{ flex: 1, overflowY: "auto", padding: "1.5rem 1rem" }}
@@ -1561,16 +1614,11 @@ export default function DebatePage() {
             gap: "0.875rem",
           }}
         >
-          {messages.map((msg) => (
+          {messages.filter((m) => !m.hidden).map((msg) => (
             <ChatMessage key={msg.id} message={msg} />
           ))}
 
           {isLoading && <TypingIndicator />}
-
-          {/* Quick-reply chips after AI intro, before user has replied */}
-          {phase === "questions" && messages.length === 2 && !isLoading && (
-            <QuickReplies onSelect={(text) => sendMessage(text)} />
-          )}
 
           {error && (
             <div style={{ display: "flex", justifyContent: "center" }}>
@@ -1585,6 +1633,43 @@ export default function DebatePage() {
           <div ref={messagesEndRef} aria-hidden="true" />
         </div>
       </div>
+
+      {/* Skip nudge — shown during questions phase */}
+      {phase === "questions" && !isLoading && (
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "0.5rem",
+            padding: "0.5rem 1rem",
+            backgroundColor: "#09090E",
+          }}
+        >
+          <button
+            onClick={beginDebate}
+            className="font-body"
+            style={{
+              background: "none",
+              border: "none",
+              cursor: "pointer",
+              fontSize: "0.75rem",
+              color: "#7878A0",
+              padding: 0,
+              fontFamily: "var(--font-body)",
+              transition: "color 150ms",
+            }}
+            onMouseEnter={(e) => ((e.currentTarget as HTMLElement).style.color = "#EEEEF5")}
+            onMouseLeave={(e) => ((e.currentTarget as HTMLElement).style.color = "#7878A0")}
+          >
+            Skip questions
+          </button>
+          <span className="font-body" style={{ fontSize: "0.75rem", color: "#252535" }}>·</span>
+          <span className="font-body" style={{ fontSize: "0.75rem", color: "#252535", fontStyle: "italic" }}>
+            optional, but recommended
+          </span>
+        </div>
+      )}
 
       {/* Input bar or evaluating footer */}
       {phase === "evaluating" ? (

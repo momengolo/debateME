@@ -329,7 +329,7 @@ export default function Home() {
         >
           <span
             className="font-display select-none"
-            style={{ fontWeight: 800, fontSize: "1.2rem", lineHeight: 1, letterSpacing: "-0.02em" }}
+            style={{ fontWeight: 800, fontSize: "1.4rem", lineHeight: 1, letterSpacing: "-0.02em" }}
           >
             <span style={{ color: "#EEEEF5" }}>Debate</span>
             <span style={{ color: "#AC7E17" }}>ME</span>
